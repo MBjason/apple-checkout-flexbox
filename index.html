@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apple Shop Checkout</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ BANNER ============ -->
+  <!-- IMAGE: banner background goes on .banner in style.css -->
+  <header class="banner">
+    <h1 class="banner__title">
+      Checkout
+      <span class="badge">3 items</span>
+    </h1>
+  </header>
+
+  <!-- ============ MAIN LAYOUT (FLEXBOX) ============ -->
+  <main class="checkout">
+
+    <!-- ---------- LEFT: ORDER SUMMARY ---------- -->
+    <section class="summary" aria-label="Order summary">
+
+      <ul class="cart-list">
+
+        <li class="cart-item">
+          <!-- ====================================================
+               IMAGE SLOT: iPhone 12 Pro (Golden)
+               File to add: images/iphone.jpg
+               Recommended size: square, ~180x180px, transparent/white bg
+          ==================================================== -->
+          <img class="cart-item__img" src="images/iphone.png" alt="iPhone 12 Pro - Golden" />
+          <div class="cart-item__info">
+            <p class="cart-item__name">iPhone 12 Pro</p>
+            <p class="cart-item__variant">Golden</p>
+            <p class="cart-item__qty">x 2</p>
+          </div>
+          <div class="cart-item__side">
+            <p class="cart-item__price">$999.00</p>
+            <button class="cart-item__remove" type="button" aria-label="Remove iPhone 12 Pro from cart">&times;</button>
+          </div>
+        </li>
+
+        <li class="cart-item">
+          <!-- ====================================================
+               IMAGE SLOT: Apple Watch (Blue)
+               File to add: images/watch.jpg
+               Recommended size: square, ~180x180px, transparent/white bg
+          ==================================================== -->
+          <img class="cart-item__img" src="images/Apple-watch.png" alt="Apple Watch - Blue" />
+          <div class="cart-item__info">
+            <p class="cart-item__name">Apple Watch</p>
+            <p class="cart-item__variant">Midnight Blue</p>
+            <p class="cart-item__qty">x 1</p>
+          </div>
+          <div class="cart-item__side">
+            <p class="cart-item__price">$399.00</p>
+            <button class="cart-item__remove" type="button" aria-label="Remove Apple Watch from cart">&times;</button>
+          </div>
+        </li>
+
+        <li class="cart-item">
+          <!-- ====================================================
+               IMAGE SLOT: iMac (Green)
+               File to add: images/imac.jpg
+               Recommended size: square, ~180x180px, transparent/white bg
+          ==================================================== -->
+          <img class="cart-item__img" src="images/iMac.png" alt="iMac - Green" />
+          <div class="cart-item__info">
+            <p class="cart-item__name">iMac</p>
+            <p class="cart-item__variant">Green</p>
+            <p class="cart-item__qty">x 1</p>
+          </div>
+          <div class="cart-item__side">
+            <p class="cart-item__price">$1199.00</p>
+            <button class="cart-item__remove" type="button" aria-label="Remove iMac from cart">&times;</button>
+          </div>
+        </li>
+
+      </ul>
+
+      <form class="coupon" novalidate>
+        <label for="coupon" class="sr-only">Coupon code</label>
+        <input type="text" id="coupon" name="coupon" placeholder="Enter coupon code" />
+        <button type="submit" class="btn btn--dark">Apply Coupon</button>
+      </form>
+
+      <dl class="totals">
+        <div class="totals__row">
+          <dt>Sub total</dt>
+          <dd>$2597.00</dd>
+        </div>
+        <div class="totals__row">
+          <dt>Tax</dt>
+          <dd>$623.28</dd>
+        </div>
+        <div class="totals__row totals__row--total">
+          <dt>Total</dt>
+          <dd>$3220.28</dd>
+        </div>
+      </dl>
+
+    </section>
+
+    <!-- ---------- RIGHT: CONTACT FORM ---------- -->
+    <section class="contact" aria-label="Contact information">
+      <h2 class="contact__title">Contact Information</h2>
+
+      <form class="contact-form" id="contactForm" novalidate>
+
+        <div class="field">
+          <label for="fullname">First &amp; Last name</label>
+          <input type="text" id="fullname" name="fullname" placeholder="Enter first &amp; last name" required />
+          <span class="field__error" id="fullname-error">Please enter your full name.</span>
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="Enter email address" required />
+          <span class="field__error" id="email-error">Please enter a valid email address.</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="country">Country</label>
+            <select id="country" name="country" required>
+              <option value="" disabled selected>Select country</option>
+              <option>Finland</option>
+              <option>Cabo Verde</option>
+              <option>Nigeria</option>
+              <option>Ghana</option>
+              <option>United States</option>
+              <option>United Kingdom</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="postal">Postal Code</label>
+            <input type="text" id="postal" name="postal" placeholder="00270" required />
+            <span class="field__error" id="postal-error">Please enter a postal code.</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn--full">Continue</button>
+
+      </form>
+    </section>
+
+  </main>
+
+</body>
+</html>

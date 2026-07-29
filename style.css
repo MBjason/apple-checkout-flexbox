@@ -1,0 +1,375 @@
+/* ===========================================================
+   RESET
+=========================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f4f4f6; /* COLOR: page background */
+  color: #1c1c1e;
+  overflow-x: hidden; /* extra safety against horizontal scroll */
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ===========================================================
+   BANNER
+=========================================================== */
+.banner {
+  min-height: 230px;
+  display: flex;
+  align-items: flex-start; /* title sits near the top, not centered — keeps it clear of the box below */
+  justify-content: center;
+  padding: 48px 20px 0; /* pushes title down from the very top edge, but still well above the overlap zone */
+  /* ============================================================
+     IMAGE SLOT: BANNER BACKGROUND (the dark red/navy wave graphic)
+     File: images/background-i.png
+  ============================================================ */
+  background-image: url("images/background-image.png");
+  background-size: cover;
+  background-position: center;
+  background-color: #2b2b33; /* COLOR: fallback shown if the image above fails to load — keep this until the image is confirmed working */
+}
+
+.banner__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  background-color: rgba(0, 0, 0, 0.55); /* COLOR */
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* ===========================================================
+   MAIN LAYOUT — FLEXBOX
+=========================================================== */
+.checkout {
+  max-width: 1270px;
+  width: calc(100% - 40px);
+  margin: -90px auto 60px; /* box overlaps only the lower/empty part of the banner, clear of the title */
+  display: flex;
+  background-color: #ffffff; /* COLOR: card background */
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0px 4px 4px -1px rgba(17, 23, 41, 0.05);
+}
+
+.summary,
+.contact {
+  flex: 1 1 50%;
+  min-width: 0; /* prevents flex children from forcing overflow */
+}
+
+/* ===========================================================
+   LEFT — ORDER SUMMARY
+=========================================================== */
+.summary {
+  background-color: #eceef1; /* COLOR: summary panel background */
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cart-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-item__img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain; /* shows the whole product image without cropping/zooming in — switch to "cover" only once your source images are pre-cropped to a tight square */
+  border-radius: 8px;
+  background-color: #ffffff; /* COLOR: fallback behind product photos */
+  flex-shrink: 0;
+}
+
+.cart-item__info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cart-item__name {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.cart-item__variant {
+  font-size: 14px;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+.cart-item__qty {
+  font-size: 13px;
+  color: #6b7280;
+  margin-top: 10px;
+}
+
+.cart-item__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  align-self: stretch;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cart-item__price {
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.cart-item__remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: #9ca3af;
+  line-height: 1;
+  padding: 4px;
+}
+
+.cart-item__remove:focus-visible,
+.btn:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+}
+
+/* Coupon row */
+.coupon {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.coupon input {
+  flex: 1 1 60%;
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid #e2e4e8;
+  background-color: #ffffff;
+  font-size: 14px;
+}
+
+/* Totals */
+.totals {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.totals__row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.totals__row--total {
+  font-weight: 700;
+  font-size: 16px;
+  color: #111827; /* COLOR: total text color */
+}
+
+/* ===========================================================
+   RIGHT — CONTACT FORM
+=========================================================== */
+.contact {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contact__title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid #e2e4e8;
+  background-color: #f4f4f6;
+  font-size: 14px;
+  color: #1c1c1e;
+  width: 100%;
+}
+
+/* Validation states — pure CSS, no JS.
+   :not(:placeholder-shown) means "the user has typed something",
+   so nothing turns red on first page load, only after input + still invalid.
+   Select uses :invalid directly since it has no placeholder text. */
+.field__error {
+  display: none;
+  font-size: 12px;
+  color: #d92d20; /* COLOR: error red */
+}
+
+.field input:not(:placeholder-shown):invalid,
+.field select:invalid:not(:focus) {
+  border-color: #d92d20;
+  background-color: #fef3f2;
+}
+
+.field input:not(:placeholder-shown):invalid ~ .field__error,
+.field select:invalid:not(:focus) ~ .field__error {
+  display: block;
+}
+
+.field input:not(:placeholder-shown):valid {
+  border-color: #12b76a; /* COLOR: success green */
+}
+
+.field-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.field-row .field {
+  flex: 1 1 45%;
+  min-width: 140px;
+}
+
+/* Buttons */
+.btn {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 14px 20px;
+  background-color: #111111; /* COLOR: button background */
+  color: #ffffff;
+}
+
+.btn--dark {
+  white-space: nowrap;
+}
+
+.btn--full {
+  width: 100%;
+  padding: 16px;
+  margin-top: 8px;
+}
+
+/* ===========================================================
+   RESPONSIVE — Tablet
+=========================================================== */
+@media (max-width: 900px) {
+  .checkout {
+    flex-direction: column;
+    margin-top: -60px;
+  }
+}
+
+/* ===========================================================
+   RESPONSIVE — Mobile
+=========================================================== */
+@media (max-width: 500px) {
+  .banner__title {
+    font-size: 20px;
+  }
+
+  .summary,
+  .contact {
+    padding: 24px;
+  }
+
+  .cart-item {
+    flex-wrap: wrap;
+  }
+
+  .cart-item__side {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  .field-row {
+    flex-direction: column;
+  }
+
+  .field-row .field {
+    flex: 1 1 100%;
+  }
+}
+
+/* ===========================================================
+   RESPONSIVE — Small phones (320px)
+=========================================================== */
+@media (max-width: 360px) {
+  .checkout {
+    width: calc(100% - 16px);
+  }
+
+  .cart-item__img {
+    width: 70px;
+    height: 70px;
+  }
+}
