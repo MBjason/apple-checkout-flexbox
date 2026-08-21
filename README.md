@@ -1,0 +1,1 @@
+A hand-coded implementation of the Apple checkout page using vanilla CSS Flexbox for all layout and alignment. Built without any framework dependencies, this version focuses on precise control over spacing, responsiveness, and component structure — reinforcing core CSS layout fundamentals like flex-direction, justify-content, and alignment across breakpoints.
